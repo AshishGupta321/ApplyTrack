@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -7,6 +6,8 @@ const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
 
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 const app = express();
 
@@ -29,12 +30,19 @@ app.get("/", (req, res) => {
   });
 });
 
+// API routes
+app.use("/api/auth", authRoutes);
+
+// Error handling (must come last)
+app.use(notFound);
+app.use(errorHandler);
+
 // Start server after database connection
 const startServer = async () => {
   try {
     await connectDB();
 
-    const PORT = process.env.PORT || 5000;
+    const PORT = process.env.PORT || 5001;
 
     app.listen(PORT, () => {
       console.log(`ApplyTrack server running on port ${PORT}`);
