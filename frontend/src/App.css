@@ -277,3 +277,7 @@ footer {
 .password-toggle:hover {
   color: #263da8;
 }
+/* Restore styling after Tailwind's reset */
+.welcome-section h1 { font-weight: 800; }
+.auth-card h2 { font-weight: 700; }
+.switch-text button { margin-left: 4px; }
