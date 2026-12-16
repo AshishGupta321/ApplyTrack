@@ -4,9 +4,10 @@ import Dashboard from './pages/Dashboard';
 import Applications from './pages/Applications';
 import ApplicationForm from './pages/ApplicationForm';
 import ApplicationDetails from './pages/ApplicationDetails';
+import Kanban from './pages/Kanban';
 import Interviews from './pages/Interviews';
 import FollowUps from './pages/FollowUps';
-import Placeholder from './pages/Placeholder';
+import Profile from './pages/Profile';
 import ProtectedRoute from './components/ProtectedRoute';
 import AppLayout from './components/AppLayout';
 
@@ -27,10 +28,10 @@ export default function App() {
         <Route path="/applications/new" element={<ApplicationForm />} />
         <Route path="/applications/:id" element={<ApplicationDetails />} />
         <Route path="/applications/:id/edit" element={<ApplicationForm />} />
-        <Route path="/kanban" element={<Placeholder title="Kanban Board" />} />
+        <Route path="/kanban" element={<Kanban />} />
         <Route path="/interviews" element={<Interviews />} />
         <Route path="/follow-ups" element={<FollowUps />} />
-        <Route path="/profile" element={<Placeholder title="Profile" />} />
+        <Route path="/profile" element={<Profile />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/dashboard" replace />} />

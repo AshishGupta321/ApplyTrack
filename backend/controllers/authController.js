@@ -102,10 +102,15 @@ const logout = asyncHandler(async (req, res) => {
     message: 'Logged out successfully'
   });
 });
+// PUT /api/auth/profile
+const updateProfile = asyncHandler(async (req, res) => {
+  // Only the name can change; the user id always comes from the verified token
+  const user = await User.findByIdAndUpdate(
+    req.user._id,
+    { name: req.body.name },
+    { new: true, runValidators: true }
+  );
+  res.json({ success: true, user });
+});
 
-module.exports = {
-  register,
-  login,
-  getMe,
-  logout
-};
+module.exports = { register, login, getMe, logout, updateProfile };

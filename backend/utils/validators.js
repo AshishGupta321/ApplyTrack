@@ -32,4 +32,11 @@ const loginRules = [
     .notEmpty().withMessage('Password is required'),
 ];
 
-module.exports = { registerRules, loginRules };
+const profileRules = [
+  body('name')
+    .isString().withMessage('Name must be text')
+    .trim()
+    .isLength({ min: 2, max: 60 }).withMessage('Name must be 2-60 characters'),
+];
+
+module.exports = { registerRules, loginRules, profileRules };

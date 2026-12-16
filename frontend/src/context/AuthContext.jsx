@@ -34,10 +34,14 @@ export function AuthProvider({ children }) {
       setUser(null);
     }
   };
+    const updateProfile = async (payload) => {
+    const { data } = await api.put('/auth/profile', payload);
+    setUser(data.user);
+    return data.user;
+  };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
-      {children}
+<AuthContext.Provider value={{ user, loading, login, register, logout, updateProfile }}>      {children}
     </AuthContext.Provider>
   );
 }
