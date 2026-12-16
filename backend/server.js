@@ -1,5 +1,6 @@
 require("dotenv").config();
-
+// Dev workaround: Node's resolver can fail on IPv6 link-local DNS; use public resolvers for SRV lookups
+require("node:dns").setServers(["8.8.8.8", "1.1.1.1"]);
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -10,6 +11,7 @@ const authRoutes = require("./routes/authRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 const app = express();
+const applicationRoutes = require("./routes/applicationRoutes");
 
 // Middleware
 app.use(helmet());
@@ -32,7 +34,7 @@ app.get("/", (req, res) => {
 
 // API routes
 app.use("/api/auth", authRoutes);
-
+app.use("/api/applications", applicationRoutes);
 // Error handling (must come last)
 app.use(notFound);
 app.use(errorHandler);
