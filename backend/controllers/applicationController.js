@@ -61,6 +61,10 @@ const getApplications = asyncHandler(async (req, res) => {
     filter.interviewDate = { $ne: null }; // only applications that have one
     sortBy = { interviewDate: 1 };
   }
+    if (sort === 'followup') {
+    filter.followUpDate = { $ne: null };
+    sortBy = { followUpDate: 1 };
+  }
 
   const [applications, total] = await Promise.all([
     Application.find(filter).sort(sortBy).skip((page - 1) * limit).limit(limit),

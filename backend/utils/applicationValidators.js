@@ -73,8 +73,7 @@ const listRules = [
   query('status').optional().isIn(STATUSES).withMessage('Invalid status filter'),
   query('employmentType').optional().isIn(EMPLOYMENT_TYPES).withMessage('Invalid employment type'),
   query('workMode').optional().isIn(WORK_MODES).withMessage('Invalid work mode'),
-  query('sort').optional().isIn(['newest', 'oldest', 'interview']).withMessage('Invalid sort option'),
-  query('page').optional().isInt({ min: 1 }).withMessage('page must be 1 or more').toInt(),
+  query('sort').optional().isIn(['newest', 'oldest', 'interview', 'followup']).withMessage('Invalid sort option'),  query('page').optional().isInt({ min: 1 }).withMessage('page must be 1 or more').toInt(),
   query('limit').optional().isInt({ min: 1, max: 50 }).withMessage('limit must be 1-50').toInt(),
 ];
 

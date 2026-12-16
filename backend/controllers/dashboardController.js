@@ -12,6 +12,7 @@ const LIST_FIELDS = {
 const getStats = asyncHandler(async (req, res) => {
   const userId = req.user._id; // ObjectId from the verified user; aggregate() does not auto-cast strings
   const now = new Date();
+    const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   const monthsBack = 5;
   const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - monthsBack, 1));
 
