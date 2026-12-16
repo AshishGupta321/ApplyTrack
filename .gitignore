@@ -11,3 +11,12 @@ c1.txt
 c2.txt
 c3.txt
 cookies.txt
+node_modules/
+.env
+.env.*
+!.env.example
+c1.txt
+c2.txt
+c3.txt
+cookies.txt
+.DS_Store

@@ -12,6 +12,7 @@ const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 const app = express();
 const applicationRoutes = require("./routes/applicationRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 // Middleware
 app.use(helmet());
@@ -35,6 +36,8 @@ app.get("/", (req, res) => {
 // API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/applications", applicationRoutes);
+
+app.use("/api/dashboard", dashboardRoutes);
 // Error handling (must come last)
 app.use(notFound);
 app.use(errorHandler);
