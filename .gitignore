@@ -1,25 +1,21 @@
+# Dependencies
 node_modules/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Build and test output
 dist/
 coverage/
+
+# Temporary files
 cookies.txt
-.DS_Store
+c1.txt
+c2.txt
+c3.txt
 *.backup
-c1.txt
-c2.txt
-c3.txt
-cookies.txt
-node_modules/
-.env
-.env.*
-!.env.example
-c1.txt
-c2.txt
-c3.txt
-cookies.txt
+
+# macOS
 .DS_Store
-c1.txt
-c2.txt
-c3.txt
