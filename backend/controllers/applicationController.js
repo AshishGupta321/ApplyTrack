@@ -90,7 +90,7 @@ const updateApplication = asyncHandler(async (req, res) => {
   const application = await Application.findOneAndUpdate(
     { _id: req.params.id, userId: req.user._id },
     pickFields(req.body),
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   );
   if (!application) throw notFoundError(res);
   res.json({ success: true, application });
@@ -101,7 +101,7 @@ const updateStatus = asyncHandler(async (req, res) => {
   const application = await Application.findOneAndUpdate(
     { _id: req.params.id, userId: req.user._id },
     { status: req.body.status },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   );
   if (!application) throw notFoundError(res);
   res.json({ success: true, application });
