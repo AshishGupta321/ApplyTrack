@@ -39,6 +39,7 @@ export default function Applications() {
       if (v.trim()) params[k] = v.trim(); // never send empty params (the backend rejects them)
     });
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     setError('');
     api

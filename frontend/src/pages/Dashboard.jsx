@@ -60,10 +60,22 @@ export default function Dashboard() {
   const [stats, setStats] = useState(null);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+useEffect(() => {
+  const mediaQuery = window.matchMedia('(max-width: 480px)');
+
+  const updateMobile = () => setIsMobile(mediaQuery.matches);
+
+  updateMobile();
+  mediaQuery.addEventListener('change', updateMobile);
+
+  return () => mediaQuery.removeEventListener('change', updateMobile);
+}, []);
 
   useEffect(() => {
     let ignore = false;
-    setError('');
+    
     api
       .get('/dashboard/stats')
       .then((res) => !ignore && setStats(res.data.stats))
@@ -77,8 +89,16 @@ export default function Dashboard() {
     return (
       <div className="rounded-xl border border-red-200 bg-red-50 p-8 text-center text-red-700">
         {error}
-        <button onClick={() => setReloadKey((k) => k + 1)} className="ml-3 underline">Try again</button>
-      </div>
+<button
+  onClick={() => {
+    setError('');
+    setStats(null);
+    setReloadKey((key) => key + 1);
+  }}
+  className="ml-3 underline"
+>
+  Try again
+</button>      </div>
     );
 
   if (!stats) return <div className="p-10 text-center text-slate-500">Loading dashboard...</div>;
@@ -128,21 +148,45 @@ export default function Dashboard() {
         </Panel>
 
         <Panel title="Applications by status">
-          <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={barData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} interval={0} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Bar dataKey="value" radius={[4, 4, 0, 0]}>
-                  {barData.map((d) => <Cell key={d.name} fill={STATUS_COLORS[d.name]} />)}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </Panel>
+  <div className="h-64">
+    <ResponsiveContainer width="100%" height="100%">
+      <BarChart
+        data={barData}
+        margin={{
+          top: 5,
+          right: 10,
+          left: -15,
+          bottom: isMobile ? 25 : 5,
+        }}
+      >
+        <CartesianGrid strokeDasharray="3 3" vertical={false} />
 
+        <XAxis
+          dataKey="name"
+          interval={0}
+          angle={isMobile ? -35 : 0}
+          textAnchor={isMobile ? 'end' : 'middle'}
+          height={isMobile ? 65 : 30}
+          tick={{ fontSize: isMobile ? 9 : 11 }}
+          tickMargin={8}
+        />
+
+        <YAxis
+          allowDecimals={false}
+          tick={{ fontSize: 11 }}
+        />
+
+        <Tooltip />
+
+        <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+          {barData.map((d) => (
+            <Cell key={d.name} fill={STATUS_COLORS[d.name]} />
+          ))}
+        </Bar>
+      </BarChart>
+    </ResponsiveContainer>
+  </div>
+</Panel>
         <Panel title="Applications per month (last 6 months)" className="lg:col-span-2">
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">

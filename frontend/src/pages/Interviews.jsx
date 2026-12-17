@@ -88,8 +88,8 @@ export default function Interviews() {
       </div>
     );
 
-  const now = Date.now();
-  const upcoming = apps.filter((a) => new Date(a.interviewDate) >= now);
+// eslint-disable-next-line react-hooks/purity
+const now = Date.now();  const upcoming = apps.filter((a) => new Date(a.interviewDate) >= now);
   const past = apps.filter((a) => new Date(a.interviewDate) < now).reverse(); // most recent first
 
   return (

@@ -1,5 +1,7 @@
-import { useState } from 'react';
+
+import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { Sun, Moon } from 'lucide-react';
 import '../App.css';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../services/api';
@@ -13,12 +15,21 @@ function Auth() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
 
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('applytrack-theme') === 'dark'
+  );
+
   const [form, setForm] = useState({
     name: '',
     email: '',
     password: '',
     confirmPassword: '',
   });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    localStorage.setItem('applytrack-theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -30,7 +41,11 @@ function Auth() {
     setIsLogin(loginMode);
     setMessage('');
     setShowPassword(false);
-    setForm((prev) => ({ ...prev, password: '', confirmPassword: '' }));
+    setForm((prev) => ({
+      ...prev,
+      password: '',
+      confirmPassword: '',
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -45,6 +60,7 @@ function Auth() {
         setMessage('Password must be at least 8 characters');
         return;
       }
+
       if (password !== confirmPassword) {
         setMessage('Passwords do not match. Please enter them again.');
         return;
@@ -52,15 +68,27 @@ function Auth() {
     }
 
     setLoading(true);
+
     try {
       if (isLogin) {
         await login(email, password);
         navigate('/dashboard');
       } else {
-        await register({ name: form.name.trim(), email, password, confirmPassword });
+        await register({
+          name: form.name.trim(),
+          email,
+          password,
+          confirmPassword,
+        });
+
         setMessage('Account created successfully! Please log in.');
         setIsLogin(true);
-        setForm({ name: '', email, password: '', confirmPassword: '' });
+        setForm({
+          name: '',
+          email,
+          password: '',
+          confirmPassword: '',
+        });
       }
     } catch (error) {
       setMessage(getErrorMessage(error));
@@ -69,31 +97,46 @@ function Auth() {
     }
   };
 
-  // Already logged in? Go straight to the dashboard (placed after all hooks)
   if (user) return <Navigate to="/dashboard" replace />;
 
   return (
-    <div className="auth-page">
+    <div className={`auth-page ${darkMode ? 'auth-dark' : ''}`}>
       <nav className="navbar">
         <div className="brand">
           <span className="brand-icon">A</span>
           ApplyTrack
         </div>
-        <span className="nav-text">Your career journey, organized.</span>
+
+        <div className="auth-nav-right">
+          <span className="nav-text">Your career journey, organized.</span>
+
+          <button
+            type="button"
+            className="auth-theme-toggle"
+            onClick={() => setDarkMode((previous) => !previous)}
+            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={darkMode ? 'Light mode' : 'Dark mode'}
+          >
+            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+        </div>
       </nav>
 
       <main className="auth-container">
         <section className="welcome-section">
           <span className="eyebrow">YOUR CAREER COMPANION</span>
+
           <h1>
             Stay organized.
             <br />
             Get hired.
           </h1>
+
           <p>
             Track applications, manage interviews and keep
             your career goals moving forward.
           </p>
+
           <div className="feature-list">
             <div>✓ Track all your job applications</div>
             <div>✓ Never miss an interview</div>
@@ -103,15 +146,25 @@ function Auth() {
 
         <section className="auth-card">
           <div className="tabs">
-            <button type="button" className={isLogin ? 'active' : ''} onClick={() => switchMode(true)}>
+            <button
+              type="button"
+              className={isLogin ? 'active' : ''}
+              onClick={() => switchMode(true)}
+            >
               Login
             </button>
-            <button type="button" className={!isLogin ? 'active' : ''} onClick={() => switchMode(false)}>
+
+            <button
+              type="button"
+              className={!isLogin ? 'active' : ''}
+              onClick={() => switchMode(false)}
+            >
               Register
             </button>
           </div>
 
           <h2>{isLogin ? 'Welcome back!' : 'Create your account'}</h2>
+
           <p className="card-subtitle">
             {isLogin
               ? 'Enter your details to access your account.'
@@ -149,6 +202,7 @@ function Auth() {
 
             <div className="form-group">
               <label>Password</label>
+
               <div className="password-wrapper">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -159,10 +213,11 @@ function Auth() {
                   autoComplete={isLogin ? 'current-password' : 'new-password'}
                   required
                 />
+
                 <button
                   type="button"
                   className="password-toggle"
-                  onClick={() => setShowPassword((prev) => !prev)}
+                  onClick={() => setShowPassword((previous) => !previous)}
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
@@ -191,13 +246,20 @@ function Auth() {
             )}
 
             <button type="submit" className="submit-btn" disabled={loading}>
-              {loading ? 'Please wait...' : isLogin ? 'Login to ApplyTrack' : 'Create Account'}
+              {loading
+                ? 'Please wait...'
+                : isLogin
+                  ? 'Login to ApplyTrack'
+                  : 'Create Account'}
             </button>
           </form>
 
           <p className="switch-text">
             {isLogin ? "Don't have an account?" : 'Already registered?'}
-            <button type="button" onClick={() => switchMode(!isLogin)}>
+            <button
+              type="button"
+              onClick={() => switchMode(!isLogin)}
+            >
               {isLogin ? ' Register' : ' Login'}
             </button>
           </p>
