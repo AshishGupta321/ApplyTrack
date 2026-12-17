@@ -1,4 +1,6 @@
-# ApplyTrack – Smart Job & Internship Application Tracker
+git add README.md
+git commit -m "Improve project README documentation"
+git push origin main# ApplyTrack – Smart Job & Internship Application Tracker
 
 ApplyTrack is a full-stack MERN web application that helps students and job seekers organise and track their job and internship applications in one place. It provides application management, interview scheduling, follow-up tracking, Kanban organisation and dashboard analytics.
 
